@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Cafe | Order Online</title>
+
+<link href="https://www.getcraver.com/wp-content/uploads/2025/04/AdobeStock_1186727005-1-1024x574.jpeg" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:'DM Sans',sans-serif;
+ color:#222;background:white;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+:root{
+ --green:#006b4b;
+ --dark:#173b30;
+ --cream:#f5f3ec;
+ --gold:#c59b68;
+ --muted:#777;
+}
+
+.top{
+ background:var(--dark);
+ color:white;text-align:center;
+ padding:9px;font-size:12px;
+ letter-spacing:1px;
+}
+
+header{
+ min-height:78px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:15px 6%;
+ border-bottom:1px solid #eee;
+ background:white;
+ position:sticky;top:0;z-index:10;
+}
+
+.logo{
+ font:700 29px 'Playfair Display';
+ color:var(--dark);
+ text-decoration:none;
+}
+.logo span{color:var(--gold)}
+
+nav{display:flex;gap:20px}
+nav a{
+ text-decoration:none;color:#333;
+ font-size:14px;font-weight:600;
+}
+
+.header-actions{
+ display:flex;align-items:center;gap:15px;
+}
+
+.header-actions input{
+ width:175px;padding:11px 15px;
+ border:1px solid #ddd;border-radius:30px;
+}
+
+.bag{
+ background:var(--green);color:white;
+ border:0;border-radius:30px;
+ padding:12px 19px;font-weight:bold;
+}
+
+.hero{
+ min-height:480px;
+ display:flex;align-items:center;
+ padding:60px 9%;
+ background:
+ linear-gradient(90deg,#112c24 5%,#112c24dd 40%,transparent 100%),
+ url('https://www.getcraver.com/wp-content/uploads/2025/04/AdobeStock_1186727005-1-1024x574.jpeg');
+ background-position:center;
+ background-size:cover;color:white;
+}
+
+.hero-content{max-width:530px}
+
+.tag{
+ color:#c59b68;font-size:12px;
+ letter-spacing:3px;font-weight:bold;
+}
+
+.hero h1{
+ font:600 59px 'Playfair Display';
+ line-height:1.15;margin:18px 0;
+}
+
+.hero p{
+ color:#e4e7e2;line-height:1.8;
+ margin-bottom:28px;
+}
+
+.btn{
+ display:inline-block;
+ background:var(--green);color:white;
+ border:0;padding:14px 24px;
+ border-radius:4px;text-decoration:none;
+ font-weight:bold;
+}
+
+.btn-light{background:white;color:var(--dark)}
+
+.order-strip{
+ display:flex;align-items:center;
+ justify-content:center;gap:30px;
+ background:var(--cream);padding:19px;
+ flex-wrap:wrap;
+}
+
+.order-choice{
+ border:1px solid #ccc;
+ padding:9px 20px;background:white;
+ border-radius:25px;
+}
+
+.order-choice.active{
+ background:var(--dark);color:white;
+}
+
+.layout{
+ display:grid;
+ grid-template-columns:220px 1fr;
+ gap:45px;padding:65px 7%;
+ max-width:1500px;margin:auto;
+}
+
+.sidebar{position:sticky;top:110px;align-self:start}
+.sidebar h3{
+ font:22px 'Playfair Display';
+ margin-bottom:25px;
+}
+
+.side-link{
+ display:block;width:100%;
+ padding:13px 15px;text-align:left;
+ border:0;background:white;color:#555;
+ border-radius:5px;margin-bottom:7px;
+}
+
+.side-link.active,.side-link:hover{
+ background:#eaf2ed;color:var(--green);
+ font-weight:bold;
+}
+
+.main-heading{margin-bottom:30px}
+.main-heading h2{
+ font:36px 'Playfair Display';margin:10px 0;
+}
+.main-heading p{color:var(--muted);font-size:14px}
+
+.filters{
+ display:flex;gap:10px;
+ flex-wrap:wrap;margin-bottom:28px;
+}
+
+.filter{
+ border:1px solid #ddd;
+ background:white;border-radius:25px;
+ padding:9px 18px;
+}
+
+.filter.active{background:var(--dark);color:white}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:23px;
+}
+
+.product{
+ border:1px solid #eee;
+ border-radius:9px;overflow:hidden;
+ transition:.25s;background:white;
+}
+
+.product:hover{
+ transform:translateY(-5px);
+ box-shadow:0 12px 28px #c4222212;
+}
+
+.product img{
+ width:100%;height:205px;
+ object-fit:cover;display:block;
+}
+
+.product-info{padding:17px}
+.product-info h3{
+ font:20px 'Playfair Display';
+ margin-bottom:8px;
+}
+.product-info p{
+ font-size:12px;color:#888;
+ line-height:1.6;min-height:38px;
+}
+
+.product-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:15px;
+}
+
+.price{font-weight:bold;color:var(--green)}
+
+.add{
+ background:white;border:1px solid var(--green);
+ color:var(--green);padding:9px 13px;
+ border-radius:4px;font-weight:bold;
+}
+
+.promo{
+ margin:0 7% 65px;
+ background:var(--dark);color:white;
+ display:grid;grid-template-columns:1fr 1fr;
+ border-radius:10px;overflow:hidden;
+}
+
+.promo-text{padding:55px 45px}
+.promo h2{
+ font:39px 'Playfair Display';margin:18px 0;
+}
+.promo p{
+ color:#d4ded7;line-height:1.8;
+ margin-bottom:25px;
+}
+.promo img{
+ width:100%;height:100%;
+ min-height:310px;object-fit:cover;
+}
+
+.story{
+ padding:70px 8%;
+ background:#e6dba9;text-align:center;
+}
+.story h2{
+ font:39px 'Playfair Display';margin:15px;
+}
+.story p{
+ max-width:650px;margin:auto;
+ color:#777;line-height:1.9;font-size:14px;
+}
+
+footer{
+ background:#132d24;color:white;
+ padding:50px 8% 25px;
+}
+.footer-grid{
+ display:grid;grid-template-columns:2fr 1fr 1fr;
+ gap:30px;
+}
+footer h3{
+ font:23px 'Playfair Display';margin-bottom:15px;
+}
+footer p,footer a{
+ color:#c3d0c7;font-size:13px;line-height:2;
+}
+footer a{text-decoration:none;display:block}
+.copy{
+ text-align:center;border-top:1px solid #456052;
+ margin-top:35px;padding-top:20px;
+ font-size:12px;color:#aaa;
+}
+
+/* PRODUCT POPUP */
+
+.modal-bg{
+ position:fixed;inset:0;
+ background:#0009;z-index:30;
+ display:none;align-items:center;
+ justify-content:center;padding:15px;
+}
+.modal-bg.show{display:flex}
+
+.product-modal{
+ width:100%;max-width:460px;
+ background:white;border-radius:10px;
+ overflow:hidden;max-height:90vh;overflow-y:auto;
+}
+
+.product-modal img{
+ width:100%;height:220px;object-fit:cover;
+}
+
+.modal-body{padding:25px}
+.modal-body h2{
+ font:27px 'Playfair Display';margin-bottom:8px;
+}
+.modal-body p{color:#777;font-size:13px;line-height:1.7}
+.modal-body label{
+ display:block;font-size:13px;
+ font-weight:bold;margin:20px 0 10px;
+}
+.sizes{display:flex;gap:10px}
+.size-btn{
+ flex:1;padding:11px;
+ border:1px solid #ddd;
+ background:white;border-radius:5px;
+}
+.size-btn.active{
+ border:2px solid var(--green);
+ color:var(--green);
+}
+.modal-footer{
+ display:flex;align-items:center;
+ gap:15px;margin-top:25px;
+}
+.modal-footer button:last-child{flex:1}
+.close{
+ border:0;background:#eee;
+ width:32px;height:32px;
+ border-radius:50%;font-size:20px;
+}
+
+/* SHOPPING BAG */
+
+.drawer-bg{
+ position:fixed;inset:0;
+ background:#0008;z-index:40;
+ display:none;
+}
+
+.drawer-bg.show{display:block}
+
+.drawer{
+ position:absolute;right:0;top:0;
+ width:min(440px,100%);
+ height:100%;background:white;
+ padding:28px;overflow:auto;
+}
+
+.drawer-head{
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.drawer-head h2{
+ font:28px 'Playfair Display';
+}
+
+.cart-row{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ padding:18px 0;border-bottom:1px solid #eee;
+}
+
+.cart-row small{color:#888}
+
+.qty{
+ display:flex;gap:10px;align-items:center;
+}
+.qty button{
+ width:27px;height:27px;border:0;
+ border-radius:50%;background:#edf2ed;
+}
+
+.total{
+ display:flex;justify-content:space-between;
+ font-weight:bold;font-size:19px;
+ margin:25px 0;
+}
+
+.empty{
+ text-align:center;padding:65px 10px;color:#888;
+}
+
+.full{
+ width:100%;padding:15px;border:0;
+ border-radius:4px;background:var(--green);
+ color:white;font-weight:bold;
+}
+
+/* CHECKOUT */
+
+.checkout{
+ position:fixed;inset:0;background:#0009;
+ z-index:50;display:none;
+ align-items:center;justify-content:center;
+ padding:15px;
+}
+
+.checkout.show{display:flex}
+
+.checkout-box{
+ width:100%;max-width:480px;
+ background:white;padding:30px;
+ border-radius:9px;max-height:90vh;
+ overflow:auto;
+}
+
+.checkout-box h2{
+ font:29px 'Playfair Display';
+ margin-bottom:20px;
+}
+
+.checkout-box label{
+ font-size:13px;font-weight:bold;
+}
+
+.checkout-box input,
+.checkout-box textarea,
+.checkout-box select{
+ display:block;width:100%;
+ padding:13px;margin:8px 0 16px;
+ border:1px solid #ddd;
+ border-radius:4px;background:white;
+}
+
+.success{text-align:center;padding:25px 5px}
+.success h2{color:var(--green)}
+
+@media(max-width:950px){
+ header{flex-wrap:wrap;gap:15px}
+ nav{width:100%;justify-content:center}
+ .layout{grid-template-columns:170px 1fr}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:48px}
+}
+
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{gap:13px;flex-wrap:wrap}
+ .header-actions{width:100%;justify-content:center}
+ .hero{min-height:430px;padding:45px 7%}
+ .hero h1{font-size:43px}
+ .layout{display:block;padding:45px 5%}
+ .sidebar{position:static;margin-bottom:35px}
+ .side-link{display:inline-block;width:auto;margin:3px}
+ .products{grid-template-columns:1fr}
+ .product img{height:230px}
+ .promo{margin:0 5% 45px;grid-template-columns:1fr}
+ .promo-text{padding:35px 25px}
+ .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+FREE DELIVERY ON ORDERS ABOVE ₹499
+</div>
+
+<header>
+<a class="logo" href="#home">DREAM<span>.</span>CAFE</a>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#story">Our Story</a>
+<a href="#offers">Offers</a>
+<a href="#location">LOCATION</a>
+</nav>
+
+<div class="header-actions">
+<input id="search" placeholder="Search products..." oninput="render()">
+<button class="bag" onclick="openBag()">
+Bag (<span id="count">0</span>)
+</button>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tag">THE ART OF GOOD COFFEE</div>
+<h1>Your everyday<br>coffee destination.</h1>
+<p>Handcrafted drinks, fresh bites and little moments
+that make your day better. Discover your new favourite.</p>
+<a class="btn btn-light" href="#menu">ORDER NOW →</a>
+</div>
+</section>
+
+<div class="order-strip">
+<span>HOW WOULD YOU LIKE YOUR ORDER?</span>
+<button class="order-choice active" onclick="setMode('Pickup',this)">🏪 Pickup</button>
+<button class="order-choice" onclick="setMode('Delivery',this)">🛵 Delivery</button>
+<span id="modeText">Pickup selected</span>
+</div>
+
+<div class="layout" id="menu">
+
+<aside class="sidebar">
+<h3>Explore Menu</h3>
+<button class="side-link active" onclick="category('All',this)">All Products</button>
+<button class="side-link" onclick="category('Coffee',this)">☕ Coffee</button>
+<button class="side-link" onclick="category('Cold Drinks',this)">🥤 Cold Drinks</button>
+<button class="side-link" onclick="category('Tea',this)">🍵 Tea</button>
+<button class="side-link" onclick="category('Food',this)">🍔 Food</button>
+<button class="side-link" onclick="category('Desserts',this)">🍰 Desserts</button>
+</aside>
+
+<main>
+<div class="main-heading">
+<div class="tag">MADE FRESH FOR YOU</div>
+<h2>Our Menu</h2>
+<p>Choose something delicious for your day.</p>
+</div>
+
+<div class="filters">
+<button class="filter active" onclick="category('All',this)">All</button>
+<button class="filter" onclick="category('Coffee',this)">Coffee</button>
+<button class="filter" onclick="category('Cold Drinks',this)">Cold Drinks</button>
+<button class="filter" onclick="category('Tea',this)">Tea</button>
+<button class="filter" onclick="category('Food',this)">Food</button>
+<button class="filter" onclick="category('Desserts',this)">Desserts</button>
+</div>
+
+<div class="products" id="products"></div>
+</main>
+</div>
+
+<div class="promo" id="offers">
+<div class="promo-text">
+<div class="tag">YOUR COFFEE MOMENT</div>
+<h2>Take a break.<br>Make it special.</h2>
+<p>From your first morning coffee to your evening treat,
+we have something waiting for you.</p>
+<a href="#menu" class="btn btn-light">EXPLORE MENU</a>
+</div>
+<img src="https://raketcontent.com/24_20250113_144513_0000_7c32891c9b.png?w=900" alt="Fresh coffee">
+</div>
+
+<section class="story" id="story">
+<div class="tag">A LITTLE ABOUT US</div>
+<h2>More Than Just Coffee.</h2>
+<p>Dream Cafe is a place for good conversations, beautiful
+amians add delicious food was avilable in our Cafe. andWe believe that every cup
+should bring a little happiness to your everyday life.</p>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>DREAM CAFE</h3>
+<p>Your everyday coffee destination.<br>
+Fresh taste. Beautiful moments.</p>
+</div>
+<div>
+<h3>Explore</h3>
+<a href="#home">Home</a>
+<a href="#menu">Our Menu</a>
+<a href="#story">Our Story</a>
+</div>
+<div>
+<h3>Contact</h3>
+<p>Tamil Nadu, India</p>
+<p>hello@dreamcafe.com</p>
+</div>
+</div>
+<div class="copy">© 2026 Dream Cafe. All rights reserved.</div>
+</footer>
+
+<!-- PRODUCT POPUP -->
+
+<div class="modal-bg" id="productModal">
+<div class="product-modal">
+<img id="modalImg" src="" alt="Selected product">
+<div class="modal-body">
+<button class="close" onclick="closeProduct()">×</button>
+<h2 id="modalName"></h2>
+<p id="modalDesc"></p>
+
+<label>CHOOSE YOUR SIZE</label>
+<div class="sizes">
+<button class="size-btn active" onclick="chooseSize('Regular',0,this)">Regular</button>
+<button class="size-btn" onclick="chooseSize('Medium',30,this)">Medium</button>
+<button class="size-btn" onclick="chooseSize('Large',50,this)">Large</button>
+</div>
+
+<div class="modal-footer">
+<b id="modalPrice"></b>
+<button class="btn" onclick="addSelected()">ADD TO BAG</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SHOPPING BAG -->
+
+<div class="drawer-bg" id="bagBg" onclick="outsideBag(event)">
+<div class="drawer">
+<div class="drawer-head">
+<h2>Your Bag</h2>
+<button class="close" onclick="closeBag()">×</button>
+</div>
+
+<div id="bagItems"></div>
+
+<div class="total">
+<span>Subtotal</span>
+<span id="subtotal">₹0</span>
+</div>
+
+<button class="full" onclick="checkout()">
+CONTINUE TO CHECKOUT →
+</button>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+
+<div class="checkout" id="checkout">
+<div class="checkout-box" id="checkoutBox">
+<button class="close" onclick="closeCheckout()">×</button>
+<h2>Checkout</h2>
+
+<form onsubmit="placeOrder(event)">
+<label>Full Name</label>
+<input id="name" required placeholder="Your name">
+
+<label>Phone Number</label>
+<input id="phone" required type="tel"
+pattern="[0-9]{10}" placeholder="10 digit number">
+
+<label>Order Type</label>
+<select id="orderType">
+<option>Pickup</option>
+<option>Delivery</option>
+</select>
+
+<label>Address / Pickup Details</label>
+<textarea id="address" rows="3" required
+placeholder="Enter your details"></textarea>
+
+<div class="total">
+<span>Total</span>
+<span id="finalTotal">₹0</span>
+</div>
+
+<button class="full" type="submit">PLACE MY ORDER</button>
+</form>
+</div>
+</div>
+
+<!-- LOCATION -->
+
+<section id="location" style="background:#f5f3ec;padding:60px 8%;text-align:center;">
+
+<div class="tag">FIND US HERE</div>
+
+<h2 style="font:39px 'Playfair Display';color:#173b30;margin:15px;">
+Visit Our Cafe
+</h2>
+
+<p style="color:#777;margin-bottom:25px;">
+We are waiting to serve you!
+</p>
+
+<h3 style="color:#173b30;margin-bottom:10px;">
+📍 DREAM CAFE
+</h3>
+
+<p style="color:#777;margin-bottom:25px;">
+Sivakasi, Tamil Nadu, India
+</p>
+
+<iframe
+src="https://www.google.com/maps?q=Sivakasi,Tamil%20Nadu&output=embed"
+width="100%" height="350"
+style="border:0;border-radius:10px;"
+loading="lazy">
+</iframe>
+
+<br><br>
+
+<a href="https://www.google.com/maps/search/?api=1&query=Sivakasi+Tamil+Nadu"
+target="_blank" class="btn">
+GET DIRECTIONS →
+</a>
+
+</section>
+
+<script>
+
+// PRODUCTS
+
+const data=[
+{id:1,name:"Cappuccino",cat:"Coffee",price:149,desc:"Espresso with smooth steamed milk and foam.",img:"photo-1570968915860-54d5c301fa9f"},
+{id:2,name:"Caramel Latte",cat:"Coffee",price:179,desc:"Smooth latte with rich caramel flavour.",img:"photo-1461023058943-07fcbe16d735"},
+{id:3,name:"Americano",cat:"Coffee",price:129,desc:"Classic espresso with hot water.",img:"photo-1514432324607-a09d9b4aefdd"},
+{id:4,name:"Mocha Coffee",cat:"Coffee",price:189,desc:"Coffee blended with delicious chocolate.",img:"photo-1572490122747-3968b75cc699"},
+{id:5,name:"Cold Coffee",cat:"Cold Drinks",price:159,desc:"Chilled coffee with creamy texture.",img:"photo-1461023058943-07fcbe16d735"},
+{id:6,name:"Strawberry Shake",cat:"Cold Drinks",price:169,desc:"Sweet and refreshing strawberry drink.",img:"photo-1553787499-6f9133860278"},
+{id:7,name:"Chocolate Shake",cat:"Cold Drinks",price:169,desc:"A rich and creamy chocolate treat.",img:"photo-1572490122747-3968b75cc699"},
+{id:8,name:"Iced Tea",cat:"Tea",price:119,desc:"Freshly prepared refreshing iced tea.",img:"photo-1556679343-c7306c1976bc"},
+{id:9,name:"Green Tea",cat:"Tea",price:99,desc:"Light and refreshing green tea.",img:"photo-1544787219-7f47ccb76574"},
+{id:10,name:"Classic Burger",cat:"Food",price:199,desc:"Fresh burger with a delicious filling.",img:"photo-1568901346375-23c9450c58cd"},
+{id:11,name:"Cheese Pizza",cat:"Food",price:249,desc:"Delicious pizza topped with cheese.",img:"photo-1513104890138-7c749659a591"},
+{id:12,name:"French Fries",cat:"Food",price:109,desc:"Golden crispy potato fries.",img:"photo-1573080496219-bb080dd4f877"},
+{id:13,name:"Chocolate Cake",cat:"Desserts",price:179,desc:"Soft chocolate cake with rich flavour.",img:"photo-1578985545062-69928b1d9587"},
+{id:15,name:"Cheesecake",cat:"Desserts",price:189,desc:"Smooth and creamy cheesecake.",img:"photo-1533134242443-d4fd215305ad"}
+];
+
+let activeCategory="All";
+let cart=[];
+let selected=null;
+let selectedSize="Regular";
+let extra=0;
+let mode="Pickup";
+
+// DISPLAY PRODUCTS
+
+function render(){
+
+const query=document.getElementById("search").value.toLowerCase();
+
+const items=data.filter(p=>
+(activeCategory==="All"||p.cat===activeCategory)&&
+p.name.toLowerCase().includes(query)
+);
+
+document.getElementById("products").innerHTML=items.length?
+
+items.map(p=>`
+<article class="product">
+<img src="https://images.unsplash.com/${p.img}?w=600&auto=format&fit=crop" alt="${p.name}">
+<div class="product-info">
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="product-bottom">
+<span class="price">₹${p.price}</span>
+<button class="add" onclick="openProduct(${p.id})">+ ADD ITEM</button>
+</div>
+</div>
+</article>
+`).join("")
+
+:"<p>No products found.</p>";
+
+}
+
+// CATEGORY FILTER
+
+function category(cat,btn){
+
+activeCategory=cat;
+
+document.querySelectorAll(".filter,.side-link")
+.forEach(x=>x.classList.remove("active"));
+
+btn.classList.add("active");
+
+render();
+}
+
+// PICKUP / DELIVERY
+
+function setMode(value,btn){
+
+mode=value;
+
+document.querySelectorAll(".order-choice")
+.forEach(x=>x.classList.remove("active"));
+
+btn.classList.add("active");
+
+document.getElementById("modeText").innerText=value+" selected";
+
+document.getElementById("orderType").value=value;
+}
+
+// OPEN PRODUCT
+
+function openProduct(id){
+
+selected=data.find(p=>p.id===id);
+
+selectedSize="Regular";
+extra=0;
+
+document.getElementById("modalImg").src=
+"https://images.unsplash.com/"+selected.img+"?w=800";
+
+document.getElementById("modalName").innerText=selected.name;
+document.getElementById("modalDesc").innerText=selected.desc;
+
+document.querySelectorAll(".size-btn")
+.forEach((b,i)=>b.classList.toggle("active",i===0));
+
+updateModalPrice();
+
+document.getElementById("productModal").classList.add("show");
+}
+
+// SIZE
+
+function chooseSize(size,price,btn){
+
+selectedSize=size;
+extra=price;
+
+document.querySelectorAll(".size-btn")
+.forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+updateModalPrice();
+}
+
+function updateModalPrice(){
+
+document.getElementById("modalPrice").innerText=
+"₹"+(selected.price+extra);
+}
+
+function closeProduct(){
+
+document.getElementById("productModal").classList.remove("show");
+}
+
+// ADD ITEM TO BAG
+
+function addSelected(){
+
+let key=selected.id+"-"+selectedSize;
+
+let item=cart.find(p=>p.key===key);
+
+if(item){
+item.qty++;
+}
+else{
+cart.push({
+key:key,
+id:selected.id,
+name:selected.name,
+size:selectedSize,
+price:selected.price+extra,
+qty:1
+});
+}
+
+closeProduct();
+updateBag();
+
+alert(selected.name+" added to your bag!");
+}
+
+// CHANGE QUANTITY
+
+function changeQty(key,change){
+
+let item=cart.find(p=>p.key===key);
+
+if(!item)return;
+
+item.qty+=change;
+
+if(item.qty<=0){
+cart=cart.filter(p=>p.key!==key);
+}
+
+updateBag();
+}
+
+// TOTAL
+
+function total(){
+
+return cart.reduce((s,p)=>s+p.price*p.qty,0);
+}
+
+// UPDATE BAG DETAILS
+
+function updateBag(){
+
+let count=cart.reduce((s,p)=>s+p.qty,0);
+
+document.getElementById("count").innerText=count;
+
+document.getElementById("subtotal").innerText="₹"+total();
+
+document.getElementById("bagItems").innerHTML=cart.length?
+
+cart.map(p=>`
+<div class="cart-row">
+<div>
+<b>${p.name}</b><br>
+<small>${p.size} · ₹${p.price}</small>
+</div>
+
+<div class="qty">
+<button onclick="changeQty('${p.key}',-1)">−</button>
+<span>${p.qty}</span>
+<button onclick="changeQty('${p.key}',1)">+</button>
+</div>
+
+<b>₹${p.price*p.qty}</b>
+</div>
+`).join("")
+
+:'<div class="empty">🛍️<br><br>Your bag is empty.<br>Explore our menu and add your favourites.</div>';
+
+}
+
+// OPEN BAG - FIXED
+
+function openBag(){
+
+updateBag();
+
+document.getElementById("bagBg").classList.add("show");
+
+}
+
+// CLOSE BAG
+
+function closeBag(){
+
+document.getElementById("bagBg").classList.remove("show");
+
+}
+
+// CLICK OUTSIDE TO CLOSE
+
+function outsideBag(e){
+
+if(e.target.id==="bagBg"){
+closeBag();
+}
+
+}
+
+// CHECKOUT
+
+function checkout(){
+
+if(!cart.length){
+alert("Please add items first.");
+return;
+}
+
+closeBag();
+
+document.getElementById("finalTotal").innerText="₹"+total();
+
+document.getElementById("orderType").value=mode;
+
+document.getElementById("checkout").classList.add("show");
+
+}
+
+function closeCheckout(){
+
+document.getElementById("checkout").classList.remove("show");
+
+}
+
+// PLACE ORDER
+
+function placeOrder(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+
+let amount=total();
+
+let orderId="DC"+Date.now().toString().slice(-6);
+
+let orderDetails=cart.map(p=>
+p.name+" ("+p.size+") x "+p.qty+" = ₹"+(p.price*p.qty)
+).join("<br>");
+
+document.getElementById("checkoutBox").innerHTML=`
+
+<div class="success">
+
+<h2>✓ Thank You!</h2>
+
+<p>Your demo order has been received, ${name}.</p>
+
+<br>
+
+<h3>Your Order Details</h3>
+
+<p>${orderDetails}</p>
+
+<br>
+
+<p>Order ID: <b>${orderId}</b></p>
+
+<p>Order Total: <b>₹${amount}</b></p>
+
+<br>
+
+<button class="full" onclick="location.reload()">
+CONTINUE SHOPPING
+</button>
+
+</div>`;
+
+cart=[];
+
+updateBag();
+
+}
+
+// INITIAL DISPLAY
+
+render();
+updateBag();
+
+</script>
+
+</body>
+</html>
